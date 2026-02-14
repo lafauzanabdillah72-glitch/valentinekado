@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kado Valentine Romantis</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    max-width: 800px;
+    padding: 30px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #e91e63;
+}
+
+.message {
+    font-size: 1.3em;
+    margin: 20px 0;
+    min-height: 80px;
+}
+
+.photos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 20px;
+    border: 5px solid #e91e63;
+    object-fit: cover;
+    object-position: 50% 35%; /* FOKUS FOTO DI SINI */
+    box-shadow: 0 0 25px rgba(233,30,99,0.5);
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.5s;
+}
+
+.photo:hover {
+    transform: scale(1.05);
+}
+
+button {
+    background: #e91e63;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c2185b;
+}
+
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+/* Hati jatuh */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    color: #e91e63;
+    font-size: 20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100vh); }
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="container">
+
+    <div class="section active" id="intro">
+        <h1>Happy Valentine's Day ❤️</h1>
+        <div class="photos">
+            <img src="/image/foto kita.jpeg" class="photo">
+        </div>
+        <p class="message" data-text="Aku nggak butuh yang sempurna. Aku cuma butuh kamu."></p>
+        <button onclick="nextSection('message1')">Lanjutkan</button>
+    </div>
+
+    <div class="section" id="message1">
+        <h1>Untuk Kamu 💕</h1>
+        <div class="photos">
+            <img src="/image/foto kita 1.jpeg" class="photo">
+        </div>
+        <p class="message" data-text="Sejak ada kamu, semuanya terasa lebih indah dan lebih berarti."></p>
+        <button onclick="nextSection('message2')">Lanjutkan</button>
+    </div>
+
+    <div class="section" id="message2">
+        <h1>Terima Kasih ❤️</h1>
+        <div class="photos">
+            <img src="/image/foto kita 2.jpeg" class="photo">
+        </div>
+        <p class="message" data-text="Terima kasih sudah hadir di hidupku. Kamu adalah rumah tempat hatiku pulang."></p>
+        <button onclick="nextSection('final')">Lanjutkan</button>
+    </div>
+
+    <div class="section" id="final">
+        <h1>I Love You Forever 💖</h1>
+        <div class="photos">
+            <img src="/image/foto kita 3.jpeg" class="photo">
+        </div>
+
+        <p class="message" data-text="Aku sayang kamu, hari ini, besok, dan selamanya."></p>
+
+        <div>
+            <button onclick="acceptLove()">Mau jadi selamanya sama aku? 💍</button>
+            <button id="noBtn" onmouseover="runAway()" style="position:relative;">
+                Nggak 😝
+            </button>
+        </div>
+
+        <p id="response" style="margin-top:15px; font-size:1.2em;"></p>
+
+        <button onclick="restart()">Mulai Ulang</button>
+    </div>
+
+</div>
+
+<script>
+function typeEffect(element, text, speed = 50) {
+    element.textContent = "";
+    let i = 0;
+    const timer = setInterval(() => {
+        if (i < text.length) {
+            element.textContent += text.charAt(i);
+            i++;
+        } else {
+            clearInterval(timer);
+        }
+    }, speed);
+}
+
+function nextSection(id) {
+    document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+    });
+
+    const activeSection = document.getElementById(id);
+    activeSection.classList.add('active');
+
+    const message = activeSection.querySelector('.message');
+    if (message) {
+        typeEffect(message, message.getAttribute('data-text'));
+    }
+}
+
+function restart() {
+    nextSection('intro');
+    document.getElementById("response").innerHTML = "";
+}
+
+function acceptLove() {
+    document.getElementById("response").innerHTML =
+        "Yeayyy ❤️ Sekarang kamu resmi jadi selamanya milikku 😘💍";
+}
+
+function runAway() {
+    const button = document.getElementById("noBtn");
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 200 - 100;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+window.onload = () => {
+    const firstMessage = document.querySelector('.section.active .message');
+    typeEffect(firstMessage, firstMessage.getAttribute('data-text'));
+};
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+    document.getElementById('hearts').appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
